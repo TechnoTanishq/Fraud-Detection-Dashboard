@@ -1,16 +1,118 @@
-# React + Vite
+# AstraGuard Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+AstraGuard Dashboard is the monitoring and analyst interface for the AstraGuard Fraud Detection System.  
+It provides real-time visibility into transaction risk scores, fraud alerts, analyst feedback actions, and system metrics.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The dashboard enables fraud analysts to review flagged transactions, mark them as fraud or legitimate, and contribute to the adaptive learning loop of the ML engine.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Purpose
 
-## Expanding the ESLint configuration
+The dashboard serves as:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- A real-time fraud monitoring console  
+- A transaction investigation interface  
+- A human-in-the-loop feedback system  
+- A fraud analytics and reporting platform  
+
+---
+
+## Core Features
+
+### 1. Real-Time Transaction Monitoring
+Displays live incoming transactions with:
+- Transaction ID
+- User ID
+- Amount
+- Location
+- Risk Score
+- Final Decision (ALLOW / BLOCK / REVIEW)
+
+---
+
+### 2. High-Risk Alert Panel
+Shows transactions that exceed risk thresholds and require analyst action.
+
+---
+
+### 3. Analyst Decision Interface
+Analysts can:
+- Mark as Fraud
+- Mark as Legitimate
+- Unblock Transaction (if required)
+
+These actions are sent back to the backend and stored for adaptive model retraining.
+
+---
+
+### 4. Risk Breakdown View
+Displays:
+- Rule Engine contribution
+- ML model probability score
+- Velocity score
+- Geo-risk score
+- Impossible travel detection result
+
+---
+
+### 5. Fraud Analytics
+Provides aggregated insights:
+- Fraud rate
+- False positive rate
+- Total blocked transactions
+- Analyst override rate
+
+---
+
+## Architecture Integration
+
+The dashboard interacts with:
+
+- Spring Boot Backend APIs
+- PostgreSQL for transaction history
+- Redis for fast feature retrieval
+- Kafka for fraud event streaming
+- ML Engine for scoring feedback
+
+---
+
+## Data Flow
+
+1. Transaction processed by backend
+2. Risk score generated
+3. Fraud event published via Kafka
+4. Dashboard consumes and displays alert
+5. Analyst takes action
+6. Feedback stored in database
+7. ML model retrained periodically
+
+---
+
+## Technology Stack
+
+Frontend: React
+Backend API: Spring Boot  
+Database: PostgreSQL  
+Cache: Redis  
+Event Streaming: Kafka  
+Realtime : Websockets
+
+---
+
+## Security
+
+- Role-based access control
+- Secure API authentication
+- Analyst action logging
+- Audit trail maintenance
+
+---
+
+
+
+## Author
+
+Tanishq Kathar
